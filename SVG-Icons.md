@@ -80,74 +80,18 @@ For example, `<use>`ing the same icon in `src/edit/DistortableImage.EditToolbar.
 </svg>
 ```
 
+**note on the `xlink:href` attribute**: 
+
+1) As of svg2 it is deprecated in favor of just `href`, but you should use it for now. On the date of this article (06/19/19) I have confirmed that if you remove the xlink part, your icons will not appear on the devices in the [Browser Support "danger zone"](#Browser-Support) even with the polyfill mentioned there.
+
 ----
 **Icon Selection**
 
 Our icon selections aren't limited to any specific libraries because we don't need to load in entire icon libraries or collections. That being said, most of our icons are from Google's [Material Design Library](https://material.io/tools/icons/?style=baseline), so contributors should prefer it for easy styling consistency, and to not concern themselves over file compression (the files Material Design Provides are already compressed).
 
-But don't limit yourself. You can use any libraries you'd like, but you may have to handle the extra step of file compression using **SVGO**. Some other free favorites with similar styling are: [Vaadin Icons](https://vaadin.com/components/vaadin-icons), [Jam Icons](https://jam-icons.com/), [Dash Icons](https://developer.wordpress.org/resource/dashicons/#buddicons-community)).
+But don't limit yourself. You can use any libraries you'd like, but you may have to handle the extra step of file compression using **SVGO**. If you will use these, reference our wiki "SVGO" to learn about compression.
 
-
-
-
-## Working with SVG
-
-4-ish Logical Parts - **Exporting, Compressing, Compiling, Referencing**
-***
-
-### 1) **Exporting the SVG:**
-
-If you simply download an icon as SVG and drag and drop it into your code editor, you will see the underlying SVG code. This code renders your icon. This works fine, but this code is most likely not optimized for web use. To keep your SVGs as small as possible you effectively want to remove anything unnecessary. The most well known and best (at least I think so) tool to post process SVGs is **SVGO**.
-
-1.1) **Optimizing for the Web (Compressing):**
-
-SVGO is available as an [NPM package](https://github.com/svg/svgo) and on that same page, there is a list of several [other ways to use SVGO](https://github.com/svg/svgo#other-ways-to-use-svgo)
-
-I find it simplest to use an external application for the optimization so our library does not have any built in SVGO support.
-  - I use **Sketch** with the [`SVGO Compressor Plugin`](https://www.sketch.com/extensions/plugins/svgo-compressor/). 
-  - **Inkspace** is another vector-based editor and this one is free! You can use the [`inkscape-svgo`](https://github.com/konsumer/inkscape-svgo) plugin with it
- 
-Feel free to use whatever solution you like best!
-
-**Tip**: The Material Design Library has already optimized files for its icons on its [Github Repository](https://github.com/google/material-design-icons). You can skip over this SVGO process if you pull an icon from their `material-design-icons/*/svg/production/` folder. (Either save the icon and drag it into our `icon` folder or click `Raw` for the svg code.
-- You can check out the content of these files and the ones currently in the `icon` folder to get an understanding of what attributes we want to keep.
-
-
-2.1) **`<symbol>` and inline SVG**
-
-The `<symbol>` format is the **inline SVG** technique, which is typically superior to the other techniques (svg as `<img>`, svg as `background-image`). If you didn't visit [this blog post](https://web-crunch.com/should-i-use-svg-icon-fonts-or-images/) linked earlier for a comparison of asset types, you may want to visit it now for a comparison of the various techniques for using SVG. 
-
-We configured Grunt to also output an example HTML file `sprite.symbol.html` in the `/assets/symbol/` folder that corresponds with the `sprite.symbol.svg` file. This file has no functionality, but serves as a nice overview of all the compiled SVGs and how to use them. 
-
-
-
-### 3) **Referencing the SVG - `<use>`**
-
-There are two methods of using the generated sprite in conjunction with inline SVG:
-
-A) **Embedded svg sprite**
-
-We could embed the above `<svg>` code block into out HTML file, at the beginning of `<body>`.
-
-To reference an icon from an embedded svg sprite, we use `<use`> with a reference to that icons **fragment identifier** (id)
-For example, to render the first `<symbol>` above (border-clear icon): we would only need as little as:
-
-```SVG
-<!-- this ex can also be found in the example HTML file referenced earlier -->
-<svg class="svg-icons--border_clear-dims">
-  <!-- the # we are using is called a fragment id (was the `id` attribute in the corresponding `<symbol>`) -->
-  <use xlink:href="#icons--border_clear"></use>
-</svg>
-```
-
-**note on the `xlink:href` attribute**: 
-
-1) As of svg2 it is deprecated in favor of just `href`, but you should use it for now. On the date of this article (06/19/19) I have confirmed that if you remove the xlink part, your icons will not appear on the devices in the [Browser Support "danger zone"](#Browser-Support) even with the polyfill mentioned there.
-
-B) **Regular External Sprite**
-
-It wouldn't make sense for us to maintain our svgs embedded in our HTML file because we use them to dynamically create icons when creating a toolbar in JavaScript (see `src/edit/DistortableImage.EditToolbar.js`).
-
+---
 ## Browser Support
 
 On the browser support front, the danger zones are IE 8 and down, Safari 5 and down, iOS 4.3 and down, and Android 2.3 and down. But if your policy is "the last two major versions" - you're looking at pretty much 100% support.
