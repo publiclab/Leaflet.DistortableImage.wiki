@@ -57,11 +57,12 @@ We configured Grunt to also output an example HTML file `sprite.symbol.html` in 
 
 Inside this file you will find basically an example of a formatted version of our compiled sprite sheet file so you can see it nicely:
 
-- Each icon is a `<symbol>` with its `id` attribute set to the name of the folder its stored in--file name. This ID will be useful when we bring up CSS styling later. The entire collection is wrapped in an `<svg>` container element
+- Each icon is a `<symbol>` with its `id` attribute composed by combining the svg's parent directory and its own file name (excluding extension). This ID will be useful when we bring up CSS styling later. The entire collection is wrapped in an `<svg>` container element
 
 ```SVG
 <!-- I cut out half the symbols for the purpose of this example -->
 <svg width="0" height="0" style="position:absolute">
+        <!-- id="<parent_dir_name>--<file_basename>" -->
 	<symbol viewBox="0 0 18 18" id="icons--border_clear" xmlns="http://www.w3.org/2000/svg"><path fill="#0078A8" d="M5.25 3.75h1.5v-1.5h-1.5v1.5zm0 6h1.5v-1.5h-1.5v1.5zm0 6h1.5v-1.5h-1.5v1.5zm3-3h1.5v-1.5h-1.5v1.5zm0 3h1.5v-1.5h-1.5v1.5zm-6 0h1.5v-1.5h-1.5v1.5zm0-3h1.5v-1.5h-1.5v1.5zm0-3h1.5v-1.5h-1.5v1.5zm0-3h1.5v-1.5h-1.5v1.5zm0-3h1.5v-1.5h-1.5v1.5zm6 6h1.5v-1.5h-1.5v1.5zm6 3h1.5v-1.5h-1.5v1.5zm0-3h1.5v-1.5h-1.5v1.5zm0 6h1.5v-1.5h-1.5v1.5zm0-9h1.5v-1.5h-1.5v1.5zm-6 0h1.5v-1.5h-1.5v1.5zm6-4.5v1.5h1.5v-1.5h-1.5zm-6 1.5h1.5v-1.5h-1.5v1.5zm3 12h1.5v-1.5h-1.5v1.5zm0-6h1.5v-1.5h-1.5v1.5zm0-6h1.5v-1.5h-1.5v1.5z"/></symbol>
 	<symbol viewBox="0 0 18 18" id="icons--border_outer" xmlns="http://www.w3.org/2000/svg"><path fill="#0078A8" d="M9.75 5.25h-1.5v1.5h1.5v-1.5zm0 3h-1.5v1.5h1.5v-1.5zm3 0h-1.5v1.5h1.5v-1.5zm-10.5-6v13.5h13.5V2.25H2.25zm12 12H3.75V3.75h10.5v10.5zm-4.5-3h-1.5v1.5h1.5v-1.5zm-3-3h-1.5v1.5h1.5v-1.5z"/></symbol>
 	<symbol viewBox="0 0 18 18" id="icons--crop_rotate" xmlns="http://www.w3.org/2000/svg"><path fill="#0078A8" d="M5.603 16.117C3.15 14.947 1.394 12.57 1.125 9.75H0C.383 14.37 4.245 18 8.963 18c.172 0 .33-.015.495-.023L6.6 15.113l-.997 1.005zM9.037 0c-.172 0-.33.015-.495.03L11.4 2.888l.998-.998a7.876 7.876 0 0 1 4.477 6.36H18C17.617 3.63 13.755 0 9.037 0zM12 10.5h1.5V6A1.5 1.5 0 0 0 12 4.5H7.5V6H12v4.5zM6 12V3H4.5v1.5H3V6h1.5v6A1.5 1.5 0 0 0 6 13.5h6V15h1.5v-1.5H15V12H6z"/></symbol>
@@ -81,9 +82,16 @@ For example, to render the first `<symbol>` above (border-clear icon): we would 
 ```SVG
 <!-- this ex can also be found in the example HTML file referenced earlier -->
 <svg class="svg-icons--border_clear-dims">
+  <!-- the # we are using is called a fragment id (was the `id` attribute in the corresponding `<symbol>`) -->
   <use xlink:href="#icons--border_clear"></use>
 </svg>
-```						
+```
+
+**2 notes on the `xlink:href` attribute**: 
+
+1) As of svg2 it is deprecated in favor of just `href`, but you should use it for now. On the date of this article (06/19/19) I have confirmed that if you remove the xlink part, your icons will not appear on the devices in the [Browser Support "danger zone"](#Browser-Support) even with the polyfill mentioned there.
+
+2) 	
 
 ## Browser Support
 
@@ -93,7 +101,7 @@ We implement support across the board using the `svgforeverybody` polyfill.
 
 To use it: 
 
-1) Make sure `<meta http-equiv="X-UA-Compatible" content="IE=Edge"/>` is at the top of your `<head>` with the other `<meta>` tags.
+1) Make sure `<meta http-equiv="X-UA-Compatible" content="IE=Edge"/>` is in your `<head>` with the other `<meta>` tags.
 
 2) Make sure these 2 script tags are anywhere in your `<head>`
 ```
