@@ -1,12 +1,8 @@
-## For Contributors or Developers Using our Package
-
 `Leaflet.DistortableImage` uses SVG images for its icons. 
 
 We follow the [Material Design specifications](https://google.github.io/material-design-icons/) for using their icons, specifically the part referencing SVGs, which links to a [documentation page](https://github.com/google/material-design-icons/tree/master/sprites) in their repository for creative SVG Sprites. 
 
 This guide follows their suggestions and serves as a supplement, providing easy step by step instructions to use their icons.
-
-**Note**: unless you are making changes to icons, you don't need to worrying about any of the configuration information below. We have configured Grunt to handle all of that for you. The only part you may find useful to understand is Embedding, which will explain how to use the compiled `<svg>` output in your html documents.
 
 ## Why?
 
