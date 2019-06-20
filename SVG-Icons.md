@@ -18,9 +18,7 @@ Once you have the file, drag it into our `icons` directory.
 
 ### 2) **Compiling the SVG**
 
-This is the part where we create an **SVG Sprite**. 
-
-The recommended material design way to have a sprite sheet is to create a single SVG file with the subset of icons needed for the project compiled as `<symbol>`s. 
+This is the part where we create an **SVG Sprite**. The recommended material design way to have a sprite sheet is to create a single SVG file with the subset of icons needed for the project compiled as `<symbol>`s. 
 
 We configured Grunt to do just this using the [`grunt-svg-sprite`](https://github.com/jkphl/grunt-svg-sprite) plugin. Grunt will grab every `*.svg` in the `icons` folder, compile them and output them into the generated folder `/assets/symbol/` in a sprite sheet `sprite.symbol.svg`.
 
@@ -28,11 +26,10 @@ Once your SVG is in the `icons` folder, all you have to do to recompile is run:
 ```Bash
 $ grunt
 ```
-We configured Grunt to also output an example HTML file `sprite.symbol.html` in the `/assets/symbol/` folder that corresponds with the `sprite.symbol.svg` file. This file has no functionality, but serves as a nice overview of all the compiled SVGs and how to use them. 
+
+We also configured Grunt to output an example HTML file `sprite.symbol.html` in the `/assets/symbol/` folder that corresponds with the `sprite.symbol.svg` file. This file has no functionality, but serves as a nice overview of all the compiled SVGs and how to use them. 
 
 Inside this file you will find a formatted version of our compiled sprite sheet file so you can see it nicely:
-
-- Each icon is a `<symbol>` with its `id` attribute composed by combining the svg's parent directory and its own file name (excluding extension). This ID will be useful when we bring up CSS styling later. The entire collection is wrapped in an `<svg>` container element
 
 ```SVG
 <!-- I cut out half the symbols for the purpose of this example -->
