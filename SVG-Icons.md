@@ -20,7 +20,7 @@ Once you have the file, drag it into our `icons` directory.
 
 This is the part where we create an **SVG Sprite**. The recommended material design way to have a sprite sheet is to create a single SVG file with the subset of icons needed for the project compiled as `<symbol>`s. 
 
-We configured Grunt to do just this using the [`grunt-svg-sprite`](https://github.com/jkphl/grunt-svg-sprite) plugin. Grunt will grab every `*.svg` in the `icons` folder, compile them and output them into the generated folder `/assets/symbol/` in a sprite sheet `sprite.symbol.svg`.
+We configured Grunt to do just this using the [`grunt-svg-sprite`](https://github.com/jkphl/grunt-svg-sprite) plugin. Grunt grabs every `*.svg` in the `icons` folder, compiles them and outputs them into the generated folder `/assets/symbol/` in a sprite sheet `sprite.symbol.svg`.
 
 Once your SVG is in the `icons` folder, all you have to do to recompile is run: 
 ```Bash
