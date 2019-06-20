@@ -6,7 +6,9 @@ You can find all the icons we use stored locally as individual `.svg` files in t
 
 This guide follows their suggestions and serves as a supplement, providing easy step by step instructions to use their icons.
 
-## **Exporting the icons**
+## Working with SVG
+
+### 1) **Exporting the icons**
 
 The collection of Material Design icons can be found at [https://material.io/tools/icons/?style=baseline](https://material.io/tools/icons/?style=baseline) and on their [Github repository](https://github.com/google/material-design-icons).
 
@@ -14,7 +16,7 @@ To use an icon, simply download it as SVG from their website or grab the corresp
 
 Once you have the file, drag it into our `icons` directory.
 
-## **Compiling the SVG** - `<symbol>`
+### 2) **Compiling the SVG**
 
 This is the part where we create an **SVG Sprite**. 
 
@@ -45,7 +47,7 @@ Inside this file you will find a formatted version of our compiled sprite sheet 
 </svg>
 ```
 
-## `<use>`
+### 3) `<use>`
 
 Further down in `sprite.symbol.svg` you will find HTML using `<svg>` and `<use`> blocks. This is the code that renders the icon by referencing the corresponding **fragment identifier** (id) from the `<symbol>` tag for it.
 
