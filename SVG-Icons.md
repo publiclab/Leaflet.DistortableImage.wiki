@@ -63,7 +63,7 @@ Since we use our svgs to dynamically create icons when creating a toolbar in Jav
 
 For example, `<use>`ing the same icon in `src/edit/DistortableImage.EditToolbar.js` looks like this:
 
-```
+```SVG
 <svg>
   <use xlink:href="../assets/icons/symbol/sprite.symbol.svg#icons--border_clear"></use>';
 </svg>
