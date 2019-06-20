@@ -16,7 +16,7 @@ You can find all the icons we use stored locally as individual `.svg` files in t
 
 ## Working with SVG
 
-4-ish Logical Parts - **Exporting, Compressing, Compiling, Embedding**
+4-ish Logical Parts - **Exporting, Compressing, Compiling, Referencing**
 ***
 
 ### 1) **Exporting the SVG:**
@@ -72,11 +72,15 @@ Inside this file you will find basically an example of a formatted version of ou
 </svg>
 ```
 
-### 3) **Embedding the SVG - `<use>`**
+### 3) **Referencing the SVG - `<use>`**
 
-The above `<svg><symbol></symbol></svg>` code block is called the inline technique because it could literally just be embedded into your HTML file, at the beginning of `<body>`.
+There are two methods of using the generated sprite in conjunction with inline SVG:
 
-To reference the symbol, we use `<use`> with a reference to the specific icon we are capturing: 
+A) **Embedded svg sprite**
+
+We could embed the above `<svg>` code block into out HTML file, at the beginning of `<body>`.
+
+To reference an icon from an embedded svg sprite, we use `<use`> with a reference to that icons **fragment identifier** (id)
 For example, to render the first `<symbol>` above (border-clear icon): we would only need as little as:
 
 ```SVG
@@ -87,11 +91,13 @@ For example, to render the first `<symbol>` above (border-clear icon): we would 
 </svg>
 ```
 
-**2 notes on the `xlink:href` attribute**: 
+**note on the `xlink:href` attribute**: 
 
 1) As of svg2 it is deprecated in favor of just `href`, but you should use it for now. On the date of this article (06/19/19) I have confirmed that if you remove the xlink part, your icons will not appear on the devices in the [Browser Support "danger zone"](#Browser-Support) even with the polyfill mentioned there.
 
-2) 	
+B) **Regular External Sprite**
+
+It wouldn't make sense for us to maintain our svgs embedded in our HTML file because we use them to dynamically create icons when creating a toolbar in JavaScript (see `src/edit/DistortableImage.EditToolbar.js`).
 
 ## Browser Support
 
