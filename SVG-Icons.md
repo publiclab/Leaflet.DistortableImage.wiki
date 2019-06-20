@@ -2,17 +2,11 @@
 
 We follow the [Material Design specifications](https://google.github.io/material-design-icons/) for using their icons, specifically the part referencing SVGs, which links to a [documentation page](https://github.com/google/material-design-icons/tree/master/sprites) in their repository for creative SVG Sprites. 
 
-This guide follows their suggestions and serves as a supplement, providing easy step by step instructions to use their icons.
-
-## Why?
-
-SVG is winning the race when it comes to graphics that scale on the web. This asset type is much more powerful than its alternatives (png, icon fonts, CDNs) both for editing and customizing icons, and for rendering  performance. You're welcome to [read more](https://web-crunch.com/should-i-use-svg-icon-fonts-or-images/) on the comparison between these asset types as a primer for the rest of this wiki. 
-
 You can find all the icons we use stored locally as individual `.svg` files in the `assets/icons/` directory. 
 
-## Working with SVG
+This guide follows their suggestions and serves as a supplement, providing easy step by step instructions to use their icons.
 
-1) **Exporting the icons**
+## **Exporting the icons**
 
 The collection of Material Design icons can be found at [https://material.io/tools/icons/?style=baseline](https://material.io/tools/icons/?style=baseline) and on their [Github repository](https://github.com/google/material-design-icons).
 
@@ -20,7 +14,7 @@ To use an icon, simply download it as SVG from their website or grab the corresp
 
 Once you have the file, drag it into our `icons` directory.
 
-2) **Compiling the SVG** - `<symbol>`
+## **Compiling the SVG** - `<symbol>`
 
 This is the part where we create an **SVG Sprite**. 
 
@@ -51,7 +45,7 @@ Inside this file you will find a formatted version of our compiled sprite sheet 
 </svg>
 ```
 
-3) `<use>`
+## `<use>`
 
 Further down in `sprite.symbol.svg` you will find HTML using `<svg>` and `<use`> blocks. This is the code that renders the icon by referencing the corresponding **fragment identifier** (id) from the `<symbol>` tag for it.
 
@@ -80,14 +74,16 @@ For example, `<use>`ing the same icon in `src/edit/DistortableImage.EditToolbar.
 
 1) As of svg2 it is deprecated in favor of just `href`, but you should use it for now. On the date of this article (06/19/19) I have confirmed that if you remove the xlink part, your icons will not appear on the devices in the [Browser Support "danger zone"](#Browser-Support) even with the polyfill mentioned there.
 
-----
+<hr>
+
 **Icon Selection**
 
 Our icon selections aren't limited to any specific libraries because we don't need to load in entire icon libraries or collections. That being said, most of our icons are from Google's [Material Design Library](https://material.io/tools/icons/?style=baseline), so contributors should prefer it for easy styling consistency, and to not concern themselves over file compression (the files Material Design Provides are already compressed).
 
 But don't limit yourself. You can use any libraries you'd like, but you may have to handle the extra step of file compression using **SVGO**. If you will use these, reference our wiki "SVGO" to learn about compression.
 
----
+<hr> 
+
 ## Browser Support
 
 On the browser support front, the danger zones are IE 8 and down, Safari 5 and down, iOS 4.3 and down, and Android 2.3 and down. But if your policy is "the last two major versions" - you're looking at pretty much 100% support.
