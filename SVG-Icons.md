@@ -50,20 +50,53 @@ For ex: to render the first `<symbol>` above (border-clear icon) from our icons 
 
 ```SVG
 <svg class="svg-icons--border_clear-dims">
-  <!-- the # we are using is called a fragment id (was the `id` attribute in the corresponding `<symbol>`) -->
-  <use xlink:href=""../assets/icons/symbol/sprite.symbol.svg#icons--border_clear"></use>
+  <use xlink:href="../assets/icons/symbol/sprite.symbol.svg#icons--border_clear"></use>
 </svg>
 ```
 
-Note how we must add in the relative path to the SVG sprite: the examples given assume that you are using your svg as an **embedded sprite sheet**, ie. you pulled the collection of `<symbol>` tags out into your HTML file and reference them with the `<use>` tag in that very same file, which is not the case for us.
+Note how we added in the relative path to the SVG sprite because we are using an **external sprite sheet**. (The examples given assume that you are using an **embedded sprite sheet**, ie. you pulled the collection of `<symbol>` tags out into your HTML file and referenced them with the `<use>` tag in that very same file).
 
+We further simplify the HTML by removing the class from the svg and setting our icons width / height in css using the `svg` selector:
+
+```SVG
+<svg>
+  <use xlink:href="../assets/icons/symbol/sprite.symbol.svg#icons--border_clear"></use>
+</svg>
+```
+```CSS
+svg {
+  width: 20px;
+  height: 20px;
+}
+```
 **note on the `xlink:href` attribute**: 
 
 1) As of svg2 it is deprecated in favor of just `href`, but you should use it for now. On the date of this article (06/19/19) I have confirmed that if you remove the xlink part, your icons will not appear on the devices in the [Browser Support "danger zone"](#Browser-Support) even with the polyfill mentioned there.
 
 <hr>
 
-**Icon Selection**
+### Styling
+
+Another tool you will find in `sprite.symbol.html` is the css classes you can use to set the individual width / height of an icon:
+
+For ex: if we wanted to make sure the border clear icon stays at 18px we would use: 
+
+```CSS
+.svg-icons--border_clear-dims { 
+  width: 18px; 
+  height: 18px; 
+}
+```
+
+These classes are only good for styling the dimensions of the icon. To style other attributes, for ex. color (called the `fill` attribute for svg), you will need to add a class to the `<use>` tag and reference it. 
+
+Note that you cannot override any attributes present in the original svg file using CSS. For ex., in order to make be able to set the `fill` of the border clear icon to a different color in CSS, you need to remove the `fill` attribute from `border_clear.svg` and recompile. 
+
+You can also just change the attribute directly in the svg file as we have done so far.
+
+<hr>
+
+### Icon Selection
 
 Our icon selections aren't limited to any specific libraries because we don't need to load in entire icon libraries or collections. That being said, most of our icons are from Google's [Material Design Library](https://material.io/tools/icons/?style=baseline), so contributors should prefer it for easy styling consistency, and to not concern themselves over file compression (the files Material Design Provides are already compressed).
 
