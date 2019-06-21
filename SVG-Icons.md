@@ -98,7 +98,7 @@ You can also just change the attribute directly in the svg file as we have done 
 
 ### Icon Selection
 
-Our icon selections aren't limited to any specific libraries because we don't need to load in entire icon libraries or collections. That being said, most of our icons are from Google's [Material Design Library](https://material.io/tools/icons/?style=baseline), so contributors should prefer it for easy styling consistency, and to not concern themselves over file compression (the files Material Design Provides are already compressed).
+Our icon selections aren't limited to any specific libraries because we don't need to load in entire icon libraries or collections. That being said, most of our icons are from Google's [Material Design](https://material.io/tools/icons/?style=baseline) library, so contributors should prefer it for easy styling consistency, and to not concern themselves over file compression (the files Material Design Provides are already compressed).
 
 But don't limit yourself. You can use any libraries you'd like, but you may have to handle the extra step of file compression using **SVGO** depending on the library. For this, reference our [wiki on SVGO](https://github.com/publiclab/Leaflet.DistortableImage/wiki/SVGO) to learn about compression.
 
