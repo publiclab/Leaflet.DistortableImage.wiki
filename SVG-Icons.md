@@ -12,15 +12,13 @@ This guide follows their suggestions and serves as a supplement, providing easy 
 
 The collection of Material Design icons can be found at [https://material.io/tools/icons/?style=baseline](https://material.io/tools/icons/?style=baseline) and on their [Github repository](https://github.com/google/material-design-icons).
 
-To use an icon, simply download it as SVG from their website or grab the corresponding SVG file from the `production` folder if you're using their Github repository. Presently, we keep our toolbar icons at 20px, so you should download the 24px version at 48dp. (You will find the options for this easily).
+To use an icon, download it as SVG from their website or grab the corresponding SVG file from the `production` folder if you're using their Github repository. Presently, we keep our toolbar icons at 20px, so you should download the 24px version at 48dp. (You will find the options for this easily).
 
 Once you have the file, drag it into our `icons` directory.
 
 ### 2) **Compiling the SVG**
 
-This is the part where we create an **SVG Sprite**. The recommended material design way to have a sprite sheet is to create a single SVG file with the subset of icons needed for the project compiled as `<symbol>`s. 
-
-We configured Grunt to do just this using the [`grunt-svg-sprite`](https://github.com/jkphl/grunt-svg-sprite) plugin. Grunt grabs every `*.svg` in the `icons` folder, compiles them and outputs them into the generated folder `/assets/symbol/` in a sprite sheet `sprite.symbol.svg`.
+We configured Grunt to compile our SVG Sprite using the [`grunt-svg-sprite`](https://github.com/jkphl/grunt-svg-sprite) plugin. Grunt grabs every `*.svg` in the `icons` folder, compiles them and outputs them into the generated folder `/assets/symbol/` in a sprite sheet `sprite.symbol.svg`.
 
 Once your SVG is in the `icons` folder, all you have to do to recompile is run: 
 ```Bash
@@ -48,27 +46,16 @@ Inside this file you will find a formatted version of our compiled sprite sheet 
 
 Further down in `sprite.symbol.svg` you will find HTML using `<svg>` and `<use`> blocks. This is the code that renders the icon by referencing the corresponding **fragment identifier** (id) from the `<symbol>` tag for it.
 
-For ex: to render the first `<symbol>` above (border-clear icon): we would only need as little as:
+For ex: to render the first `<symbol>` above (border-clear icon) from our icons file `src/edit/DistortableImage.EditToolbar.js`:
 
 ```SVG
 <svg class="svg-icons--border_clear-dims">
   <!-- the # we are using is called a fragment id (was the `id` attribute in the corresponding `<symbol>`) -->
-  <use xlink:href="#icons--border_clear"></use>
+  <use xlink:href=""../assets/icons/symbol/sprite.symbol.svg#icons--border_clear"></use>
 </svg>
 ```
 
-The examples given here assume that you are using your svg as an **embedded sprite sheet**, ie. you pulled the collection of `<symbol>` tags out into your HTML file and reference them with the `<use>` tag in that very same file.
-
-Since we use our svgs to dynamically create icons when creating a toolbar in JavaScript (see `src/edit/DistortableImage.EditToolbar.js`), we won't be embedding them in this way. Instead, we will reference our `sprite.symbol.svg` (simply referred to as using a regular **external sprite sheet**) in the `xlink:href` attribute with a relative path. 
-
-For example, `<use>`ing the same icon in `src/edit/DistortableImage.EditToolbar.js` looks like this:
-
-```SVG
-<!-- we also further simplified the HTML by removing the class and just using `svg` as a CSS selector -->
-<svg>
-  <use xlink:href="../assets/icons/symbol/sprite.symbol.svg#icons--border_clear"></use>';
-</svg>
-```
+Note how we must add in the relative path to the SVG sprite: the examples given assume that you are using your svg as an **embedded sprite sheet**, ie. you pulled the collection of `<symbol>` tags out into your HTML file and reference them with the `<use>` tag in that very same file, which is not the case for us.
 
 **note on the `xlink:href` attribute**: 
 
@@ -80,7 +67,7 @@ For example, `<use>`ing the same icon in `src/edit/DistortableImage.EditToolbar.
 
 Our icon selections aren't limited to any specific libraries because we don't need to load in entire icon libraries or collections. That being said, most of our icons are from Google's [Material Design Library](https://material.io/tools/icons/?style=baseline), so contributors should prefer it for easy styling consistency, and to not concern themselves over file compression (the files Material Design Provides are already compressed).
 
-But don't limit yourself. You can use any libraries you'd like, but you may have to handle the extra step of file compression using **SVGO**. If you will use these, reference our wiki on [SVGO](https://github.com/publiclab/Leaflet.DistortableImage/wiki/SVGO) to learn about compression.
+But don't limit yourself. You can use any libraries you'd like, but you may have to handle the extra step of file compression using **SVGO** depending on the library. For this, reference our wiki on [SVGO](https://github.com/publiclab/Leaflet.DistortableImage/wiki/SVGO) to learn about compression.
 
 <hr> 
 
