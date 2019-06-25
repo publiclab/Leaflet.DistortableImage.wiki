@@ -65,8 +65,8 @@ We further simplify the HTML by removing the class from the svg and setting our 
 ```
 ```CSS
 svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 ```
 **note on the `xlink:href` attribute**: 
@@ -79,12 +79,12 @@ svg {
 
 Another tool you will find in `sprite.symbol.html` is the css classes you can use to set the individual width / height of an icon:
 
-For ex: if we wanted to make sure the border clear icon stays at 18px we would use: 
+For ex: if we wanted to make just the border clear icon 16px we would use: 
 
 ```CSS
 .svg-icons--border_clear-dims { 
-  width: 18px; 
-  height: 18px; 
+  width: 16px; 
+  height: 16px; 
 }
 ```
 
