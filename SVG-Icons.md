@@ -54,7 +54,7 @@ For ex: to render the first `<symbol>` above (border-clear icon) from our icons 
 </svg>
 ```
 
-Note how we added in the relative path to the SVG sprite because we are using an **external sprite sheet**. (The examples given assume that you are using an **embedded sprite sheet**, ie. you pulled the collection of `<symbol>` tags out into your HTML file and referenced them with the `<use>` tag in that very same file).
+Note how we added in the relative path to the SVG sprite because we are using an **external sprite sheet**.
 
 We further simplify the HTML by removing the class from the svg and setting our icons width / height in css using the `svg` selector:
 
