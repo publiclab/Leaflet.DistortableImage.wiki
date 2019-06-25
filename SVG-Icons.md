@@ -106,9 +106,7 @@ But don't limit yourself. You can use any libraries you'd like, but you may have
 
 ## Browser Support
 
-On the browser support front, the danger zones are IE 8 and down, Safari 5 and down, iOS 4.3 and down, and Android 2.3 and down. But if your policy is "the last two major versions" - you're looking at pretty much 100% support.
-
-We implement support across the board using the `svgforeverybody` polyfill. 
+On the browser support front, we implement external sprite sheet support for IE-11 using the `svgforeverybody` polyfill. 
 
 To use it: 
 
