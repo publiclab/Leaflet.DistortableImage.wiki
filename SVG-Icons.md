@@ -22,7 +22,7 @@ We configured Grunt to compile our SVG Sprite using the [`grunt-svg-sprite`](htt
 
 Once your SVG is in the `icons` folder, all you have to do to recompile is run: 
 ```Bash
-$ grunt
+$ grunt svg_sprite
 ```
 
 We also configured Grunt to output an example HTML file `sprite.symbol.html` in the `/assets/symbol/` folder that corresponds with the `sprite.symbol.svg` file. This file has no functionality, but serves as a nice overview of all the compiled SVGs and how to use them. 
