@@ -106,7 +106,7 @@ But don't limit yourself. You can use any libraries you'd like, but you may have
 
 ## Browser Support
 
-On the browser support front, we implement external sprite sheet support for IE-11 using the `svgforeverybody` polyfill. 
+On the browser support front, we implement external sprite sheet support for Internet Explorer, Edge, and older Android and iOS browsers using the `svgforeverybody` polyfill. 
 
 To use it: 
 
