@@ -2,7 +2,7 @@
 
 We follow the [Material Design specifications](https://google.github.io/material-design-icons/) for using their icons, specifically the part referencing SVGs, which links to a [documentation page](https://github.com/google/material-design-icons/tree/master/sprites) in their repository for creative SVG Sprites. 
 
-You can find all the icons we use stored locally as individual `.svg` files in the `assets/icons/` directory. 
+You can find all the icons we use stored locally as individual `.svg` files in the `assets/icons/` directory. If you open the file `assets/icons/symbol/sprite.symbol.html` in your browser, you will also have a visual overview of all of them.
 
 This guide follows their suggestions and serves as a supplement, providing easy step by step instructions to use their icons.
 
