@@ -1,31 +1,48 @@
-`Leaflet.DistortableImage` uses SVG images for its icons. 
+## About 
 
-We follow the [Material Design specifications](https://google.github.io/material-design-icons/) for using their icons, specifically the part referencing SVGs, which links to a [documentation page](https://github.com/google/material-design-icons/tree/master/sprites) in their repository for creative SVG Sprites. 
+This wiki serves as a step by step guide for using our workflow, which is based on the Material Design [documentation page](https://github.com/google/material-design-icons/tree/master/sprites) for creating SVG Sprites.
 
-You can find all the icons we use stored locally as individual `.svg` files in the `assets/icons/` directory. If you open the file `assets/icons/symbol/sprite.symbol.html` in your browser, you will also have a visual overview of all of them.
-
-This guide follows their suggestions and serves as a supplement, providing easy step by step instructions to use their icons.
+Most of our icons are from the [Material Design library](https://material.io/tools/icons/?style=baseline), but since we store individual icons locally, they are not limited to it. Feel free to source icons from any library, while preferring Material Design's when applicable for effortless consistency.
 
 ## Working with SVG
 
-### 1) **Exporting the icons**
+### 1) **Sourcing the icons**
 
 The collection of Material Design icons can be found at [https://material.io/tools/icons/?style=baseline](https://material.io/tools/icons/?style=baseline) and on their [Github repository](https://github.com/google/material-design-icons).
 
-To use an icon, download it as SVG from their website or grab the corresponding SVG file from the `production` folder if you're using their Github repository. Presently, we keep our toolbar icons at 20px, so you should download the 24px version at 48dp. (You will find the options for this easily).
+To use an icon, download it as SVG from their website or grab the corresponding SVG file from the `production` folder if you're using their Github repository. Presently, we keep our toolbar icons at 18px, so you should download the 24px version at 48dp. (You will find the options for this easily).
 
-Once you have the file, drag it into our `icons` directory.
+Once you have the file, drag it into the `assets/icons/svg` directory.
 
-### 2) **Compiling the SVG**
+### 2) **Minifying the SVG**
 
-We configured Grunt to compile our SVG Sprite using the [`grunt-svg-sprite`](https://github.com/jkphl/grunt-svg-sprite) plugin. Grunt grabs every `*.svg` in the `icons` folder, compiles them and outputs them into the generated folder `/assets/symbol/` in a sprite sheet `sprite.symbol.svg`.
+We configured Grunt to minify the SVG files for the web using the [`grunt-svgmin`](https://github.com/sindresorhus/grunt-svgmin) plugin. 
 
-Once your SVG is in the `icons` folder, all you have to do to recompile is run: 
+Once you add your icon to the `svg` folder, you'll want to have Grunt output a minified version to the `assets/icons/svg-min` directory by running:
+
+```Bash
+$ grunt svgmin
+```
+
+Minifying not only makes our files smaller but also standardizes the final svg code we use, which tends to be different across various libraries. 
+
+### 3) **Compiling the SVG**
+
+We also configured Grunt to compile our SVG Sprite using the [`grunt-svg-sprite`](https://github.com/jkphl/grunt-svg-sprite) plugin. Grunt grabs every `*.svg` in the `assets/icons/svg-min` folder, compiles them and outputs them as a sprite sheet found at `assets/icons/symbol/sprite.symbol.svg`.
+
+Once your minified SVG is in the `assets/icons/svg-min` directory, all you have to do to recompile the SVG Sprite to include it is run: 
+
 ```Bash
 $ grunt svg_sprite
 ```
 
-We also configured Grunt to output an example HTML file `sprite.symbol.html` in the `/assets/symbol/` folder that corresponds with the `sprite.symbol.svg` file. This file has no functionality, but serves as a nice overview of all the compiled SVGs and how to use them. 
+Grunt will also recompile the example HTML file `sprite.symbol.html` found in the same directory, which corresponds with the `sprite.symbol.svg` file. It has no functionality, but serves as an overview of all the compiled SVGs and how to use them. 
+If you open it in your browser, you will find a visual overview of all of the icons in our library. At the time this wiki was created:
+
+
+
+
+
 
 Inside this file you will find a formatted version of our compiled sprite sheet file so you can see it nicely:
 
