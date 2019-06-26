@@ -1,10 +1,10 @@
-## About 
+# About 
 
 This wiki serves as a step by step guide for using our workflow, which is based on the Material Design [documentation page](https://github.com/google/material-design-icons/tree/master/sprites) for creating SVG Sprites.
 
 Most of our icons are from the [Material Design library](https://material.io/tools/icons/?style=baseline), but since we store individual icons locally, they are not limited to it. Feel free to source icons from any library, while preferring Material Design's when applicable for effortless consistency.
 
-## Adding an SVG Icon
+# Adding an SVG Icon
 
 ### 1) **Sourcing the Icons**
 
@@ -51,7 +51,7 @@ It also serves as a nicely formatted code overview of the icons in the sprite sh
 </svg>
 ```
 
-## Rendering an Icon
+# Rendering the Icon
 
 Further down in `sprite.symbol.html` you will find the HTML that renders the icon, using `<svg>` and `<use>` blocks, by referencing the corresponding `id` from the `<symbol>` tag for it.
 
