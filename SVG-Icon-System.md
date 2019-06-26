@@ -24,7 +24,7 @@ Once you add your icon to the `svg` folder, you'll want to have Grunt output a m
 $ grunt svgmin
 ```
 
-Minifying not only makes our files smaller but also standardizes the final svg code we use, which tends to be different across various libraries. 
+Minifying not only makes our files smaller but also standardizes the final svg code we use, which tends to vary across different icon libraries. 
 
 ### 3) **Compiling the SVG**
 
