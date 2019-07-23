@@ -16,29 +16,20 @@ Once you have the file, drag it into the `assets/icons/svg` directory.
 
 Don't worry about adding or removing any attributes to the SVG code, as the next step will handle this for you.
 
-### 2) **Minifying the SVG**
+### 2) **Minifying and Compiling the SVG**
 
-We configured Grunt to minify the SVG files for the web using the [`grunt-svgmin`](https://github.com/sindresorhus/grunt-svgmin) plugin. 
+- We configured Grunt to minify the SVG files for the web using the [`grunt-svgmin`](https://github.com/sindresorhus/grunt-svgmin) plugin. 
+  - Minifying not only makes our files smaller but also standardizes the final svg code we use, which tends to vary across different icon libraries. 
 
-Once you add your icon to the `svg` folder, you'll want to have Grunt output a minified version to the `assets/icons/svg-min` directory by running:
+- We also configured Grunt to compile our SVG Sprite using the [`grunt-svg-sprite`](https://github.com/jkphl/grunt-svg-sprite) plugin. 
 
-```Bash
-$ grunt svgmin
-```
-
-Minifying not only makes our files smaller but also standardizes the final svg code we use, which tends to vary across different icon libraries. 
-
-### 3) **Compiling the SVG**
-
-We also configured Grunt to compile our SVG Sprite using the [`grunt-svg-sprite`](https://github.com/jkphl/grunt-svg-sprite) plugin. Grunt grabs every `*.svg` in the `assets/icons/svg-min` folder, compiles them and outputs them as a **sprite sheet** `assets/icons/symbol/sprite.symbol.svg`.
-
-all you have to do to recompile the SVG Sprite is run: 
+Once you add your icon to the `svg` folder, use the following grunt task to minify it (Grunt outputs a minified version to the `assets/icons/svg-min` folder) and re-compile the sprite sheet (outputted as `assets/icons/symbol/sprite.symbol.svg`) at once:
 
 ```Bash
-$ grunt svg_sprite
+$ grunt icons
 ```
 
-Grunt will also recompile an **example HTML file** `assets/icons/symbol/sprite.symbol.svg`. **If you open it in your browser, you will find a visual overview of the icons in it**.
+Grunt will also recompile an **example HTML file** `assets/icons/symbol/sprite.symbol.html`. **If you open it in your browser, you will find a visual overview of the icons in it**.
 
 # Rendering the Icon
 
