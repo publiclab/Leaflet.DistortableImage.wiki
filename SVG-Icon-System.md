@@ -77,10 +77,25 @@ L.IconSet = L.Class.extend({
 });
 ```
 
-To render a new icon, copy it's corresponding <symbol> code from `sprite.symbol.html` and add it to the chunk in `src/edit/tools/IconSet.js`.
+To render a new icon, copy it's corresponding `<symbol>` code from `sprite.symbol.html` and add it to the chunk in `src/edit/tools/IconSet.js`.
 
-`<symbol>` elements are rendered with a corresponding `<use>` element that includes a reference to it. Your icon won't actually render until you add its corresponding `<use>`, even if the `<symbol>` has already been injected. We will discuss this more in the next section.
+`<symbol>` elements are rendered with a corresponding `<use>` element that includes a reference to it. Your icon won't actually render until you add its corresponding `<use>`, even if the `<symbol>` has already been injected. 
 
+In the file where you are defining your new tool (`src/edit/tools/Leaflet.DistortableImage.ControlBar.js` or `src/edit/tools/Leaflet.DistortableImage.PopupBar.js`) pass an additional `svg: true` option to `options.toolbarIcon` and pass the `id` selector from the `<symbol>` element with a leading "#" to the `html` option. For example:
+
+```JS
+var Deletes = L.EditAction.extend({
+    initialize: function(map, overlay, options) {
+      var use = '#delete_forever';
+
+      options = options || {};
+      options.toolbarIcon = {
+        svg: true,
+        html: use,
+        tooltip: 'Delete Images'
+      };
+...
+```
 <hr>
 
 ## Styling
@@ -102,18 +117,16 @@ _svgIconHelper: function(ref) {
    but you should use it for now as there is not full browser support for it */
 ```
 
-Notice how all `<symbol>`s are nested under one `<svg>` tag, but each `<use>` will have an additional `svg` tag that is its own. We added the `class="ldi-icon"` attribute to it so that we can easily set the width / height of all of our icons at once in css:
+Notice how all `<symbol>`s are nested under one `<svg>` tag, but each `<use>` will have an additional `svg` tag that is its own. We added the `class="ldi-icon"` attribute to it so that we can easily set some default properties in CSS for all our icons at once:
 
 ```CSS
 svg.ldi-icon {
   width: 18px;
   height: 18px;
   vertical-align: middle;
-  fill: #0078A8;
+  fill: #0078A8;  /* the light blue-ish color that most of our toolbar icons are set in. */
 }
 ```
-
-We also set the `fill` to the light blue-ish color that most of our toolbar icons are set in. 
 
 If you wanted to say, update an individual images `width` / `height` or `fill` to override the one set via the broader "ldi-icon" declaration, you'll notice that we also add a subclass in the above `_svgIconHelper` method that is the same as the `<use>` `xlink-href` but without the "#". 
 
