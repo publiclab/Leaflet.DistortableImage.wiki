@@ -127,20 +127,4 @@ svg.delete_forever {
 }
 ```
 
-Note that you cannot override any attributes present in the original svg file using CSS. For ex., in order to be able to set the `fill` of the border-clear icon to a different color in CSS, you need to remove the `fill` attribute from `assets/icons/svg/border_clear.svg`, re-minify, and recompile. 
-
-<hr>
-
-## Browser Support
-
-On the browser support front, we implement external sprite sheet support for Internet Explorer, Edge, and older Android and iOS browsers using the `svgforeverybody` polyfill. 
-
-To use it: 
-
-1) Make sure `<meta http-equiv="X-UA-Compatible" content="IE=Edge"/>` is in your `<head>` with the other `<meta>` tags.
-
-2) Make sure these 2 script tags are anywhere in your `<head>`
-```
-<script src="https://rawgit.com/jonathantneal/svg4everybody/master/dist/svg4everybody.js"></script>
-<script>svg4everybody();</script>
-```
+Note that you cannot override any attributes present in the original svg file using CSS. In case we didn't remove one during the minify step that you would like to override, remove it from the original svg file and recompile before updating it in css. 
