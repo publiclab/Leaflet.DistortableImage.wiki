@@ -10,7 +10,7 @@ Most of our icons are from the [Material Design library](https://material.io/too
 
 The collection of Material Design icons can be found at [https://material.io/tools/icons/?style=baseline](https://material.io/tools/icons/?style=baseline) and on their [Github repository](https://github.com/google/material-design-icons).
 
-To use an icon, download it as SVG from their website or grab the corresponding SVG file from the `production` folder if you're using their Github repository. Presently, we keep our toolbar icons at 18px, so you should download the 24px version at 48dp. (You will find the options for this easily).
+To use an icon, download it as SVG from their website. Presently, we keep our toolbar icons at 18px, so you should download the 24px version at 48dp. If you're using their Github repository, grab the corresponding SVG file from the `production` folder.
 
 Once you have the file, drag it into the `assets/icons/svg` directory.
 
