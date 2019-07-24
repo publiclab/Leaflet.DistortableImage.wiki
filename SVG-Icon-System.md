@@ -71,8 +71,8 @@ var Deletes = L.EditAction.extend({
 
       options = options || {};
       options.toolbarIcon = {
-        svg: true,      // passing this option allows you to pass an '{id}' to 'html', which will format it into
-        html: use,      // valid svg code, instead of having to pass in verbose svg code yourself
+        svg: true,      // passing this option allows you to pass an '{id}' to 'html', telling
+        html: use,      // it to format it into valid svg code
         tooltip: 'Delete Images'
       };
 
