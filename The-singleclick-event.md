@@ -30,4 +30,7 @@ If you want to keep the handlers but without the `singleclick` event, an alterna
 ```JS
 // swaps all singleclick listeners with click
 map.fire('singleclickoff');
+
+// to reverse that
+map.fire('singleclickon');
 ```
