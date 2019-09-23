@@ -2,35 +2,39 @@
 
 ## What you should know
 
-We use the `singleclick` event in our `doubleClickLabels` and `doubleClickZoom` handlers so that when you `dblclick` on the map, the location labels can be toggled or the map zoomed, respectively, while the image stays selected.
+We use the `singleclick` event in our `doubleClickLabels` and `doubleClickZoom` handlers so that when you `dblclick` on the map, the location labels can be toggled or the map zoomed, respectively, while the image stays `selected`.
 
 - Both handlers listen for **map** `click` and use a `setTimeout` with a delay of 250ms that will fire a `singleclick` if the map was not clicked more than once during that time, otherwise a `dblclick`.
 - The logic we want the handler to run is in that same handler class and runs on `dblclick`.
 - Meanwhile, the `L.DistortableImageOverlay` and `L.DistortableCollection` classes listen for `singleclick` on the map instead of `click`.
 
 ## Tradeoffs
-- Our motivation for using this is that having to re-select the image each time you double click to zoom or toggle the visibility of labels results in an inconvenient user experience.
-- The tradeoff here is that the UI may appear less responsive, because on a regular map `click` the image won't deselect for 250ms. 
+- You don't have to reselect the image each time you `dblclick` on the map, but the UI may appear less responsive, because on a regular map `click` the image won't deselect for 250ms. 
 - 250ms is the best time span we found to balance this tradeoff: it is quick enough to not provide noticeable disruption on `click`, but not so fast that the user would have to `dblclick` extremely quickly as to not miss the timeout.
 
 ***
 
 ## Disabling `singleclick`
 
-- Developers may have different preferences or be using this library for a scenario where this custom event is not necessary.
--`L.DistortableImageOverlay` and `L.DistortableCollection` already have preset logic to start listening for `click` when both `doubleClickLabels` and `doubleClickZoom` are `disabled`, because they are the only handlers that fire this event. 
+`L.DistortableImageOverlay` and `L.DistortableCollection` already have built-in logic to start listening for `click` when both `doubleClickLabels` and `doubleClickZoom` are `disabled`, because they are the only handlers that fire this event. 
 
 ```JS
 // only one of these can be enabled at once so you'll never have to call both but just for example purposes
 map.doubleClickLabels.disable();
 map.doubleClickZoom.disable();
 ```
-- Now when you `click` on the map you'll notice the image is deselected slightly faster (but label toggling and map zooming, of course, will be turned off.
+- Now when you `click` on the map you'll notice the image is deselected slightly faster (but label toggling and map zooming, of course, will be turned off).
+
+If you want to keep the handlers but without the `singleclick` event, an alternative is just to run:
+
+```JS
+// swaps all singleclick listeners with click
+map.fire('singleclickoff');
+```
 
 ## Writing your own `dblclick` handler with `singleclick`
-- You'll find the logic of our current handlers, found in `src/mapmixins/DoubleClickLabels.js` and `src/mapmixins/DoubleClickZoom.js` easy to replicate.
 
-**Here is the breakdown:**
+You'll find the logic of our current `dblclick` handlers, found in `src/mapmixins/DoubleClickLabels.js` and `src/mapmixins/DoubleClickZoom.js` easy to replicate.
 
 ### 1. **Extend our `L.Map.DoubleClickZoom`**
 
@@ -54,41 +58,11 @@ L.Map.MyDoubleClick = L.Map.DoubleClickZoom.extend({
     }, this);
   },
 ``` 
-- and the `_fireIfSingle` method:
-
-```JS
-_fireIfSingle: function(e) {
-    var map = this._map;
-    var oe = e.originalEvent;
-
-    // prevents deselection in case of box selector
-    if (oe && oe.shiftKey) { return; }
-
-    map._clicked += 1;
-    this._map._clickTimeout = setTimeout(function() {
-      if (map._clicked === 1) {
-        map._clicked = 0;
-        map.fire('singleclick', {type: 'singleclick'});
-      } else {
-        // manually fire doubleclick event only for touch screens that don't natively fire it
-        if (L.Browser.touch) {
-          if (oe && oe.sourceCapabilities.firesTouchEvents) {
-            // To generate a 'real' DOM event that will have all of its corresponding core
-            // properties (originalEvent, latlng, etc.), use Leaflet's `#map._fireDOMEvent` (Leaflet 1.5.1 source)
-            map._fireDOMEvent(oe, 'dblclick', [map]);
-          }
-        }
-      }
-    }, 250);
-  },
-```
 
 ### 2. **Re-write Leaflet's standard L.Handler `enable` and `disable` methods**
 
 - Straight from the Leaflet 1.5.1 source code with our (annotated) additions:
 ```JS
-// @method enable(): this
-// Enables the handler
 enable: function () {
   if (this._enabled) { return this; }
 
@@ -105,8 +79,6 @@ enable: function () {
   return this;
 },
 
-// @method disable(): this
-// Disables the handler
 disable: function () {
   if (!this._enabled) { return this; }
 
@@ -118,7 +90,36 @@ disable: function () {
 },
 ```
 
-### 3. **Write an `_onDoubleClick` method**
+### 3. And our _fireIfSingle method
+
+```JS
+_fireIfSingle: function(e) {
+    var map = this._map;
+    var oe = e.originalEvent;
+
+    // prevents deselection in case of box selector
+    if (oe && oe.shiftKey) { return; }
+
+    map._clicked += 1;
+    this._map._clickTimeout = setTimeout(function() {
+      if (map._clicked === 1) {
+        map._clicked = 0;
+        map.fire('singleclick', {type: 'singleclick'});
+      } else {
+        // manually fire dblclick event only for touch screens that don't natively fire it
+        if (L.Browser.touch) {
+          if (oe && oe.sourceCapabilities.firesTouchEvents) {
+            // To generate a 'real' DOM event that will have all of its corresponding core
+            // properties (originalEvent, latlng, etc.), use Leaflet's `#map._fireDOMEvent` (Leaflet 1.5.1 source)
+            map._fireDOMEvent(oe, 'dblclick', [map]);
+          }
+        }
+      }
+    }, 250);
+  },
+```
+
+### 4. **Write an `_onDoubleClick` method**
 
 - write whatever logic you'd like here, but do run the required line 1st. This is the code in our `doubleClickLabels` handler:
 
@@ -127,7 +128,11 @@ disable: function () {
     var map = this._map;
     var labels = map._labels;
 
-    this._resetClick(); // required - inherited from L.Map.DoubleClickZoom, it resets the `_clicked` count and clears the timeout.
+    // required - it resets the `_clicked` count and clears the timeout.
+    setTimeout(function() {
+      map._clicked = 0;
+      clearTimeout(map._clickTimeout);
+    }, 0);
 
     if (!labels) { return; }
 
@@ -141,14 +146,14 @@ disable: function () {
   },
 ```
 
-### 4. **add an InitHook so that your Handler gets added on map load**
+### 5. **add an InitHook so that your Handler gets added on map load**
 
 ```JS
 // where 'myDoubleClick` will be the way the handler is accessed on a `map` variable, and `L.Map.MyDoubleClick` is the name of the class.
 L.Map.addInitHook('addHandler', 'myDoubleClick', L.Map.MyDoubleClick);
 ```
 
-### 5. **_Optional_: enable the handler by default on map load**
+### 6. **_Optional_: enable the handler by default on map load**
 
 ```JS
 L.Map.mergeOptions({
