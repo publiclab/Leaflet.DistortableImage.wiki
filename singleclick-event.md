@@ -8,7 +8,7 @@ We use the `singleclick` event in our `doubleClickLabels` and `doubleClickZoom` 
 - The logic we want the handler to run is in that same handler class and runs on `dblclick`.
 - Meanwhile, the `L.DistortableImageOverlay` and `L.DistortableCollection` classes listen for `singleclick` on the map instead of `click`.
 
-## Tradeoffs
+## Tradeoffs - **250ms**
 - You don't have to reselect the image each time you `dblclick` on the map, but the UI may appear less responsive, because on a regular map `click` the image won't deselect for 250ms. 
 - 250ms is the best time span we found to balance this tradeoff: it is quick enough to not provide noticeable disruption on `click`, but not so fast that the user would have to `dblclick` extremely quickly as to not miss the timeout.
 
