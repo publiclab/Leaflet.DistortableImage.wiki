@@ -2,7 +2,7 @@
 
 ## What you should know
 
-We use the `singleclick` event in our `doubleClickLabels` and `doubleClickZoom` handlers so that when you `dblclick` on the map, the location labels can be toggled or the map zoomed, respectively, while the image stays `selected`.
+We use the `singleclick` event in our `doubleClickLabels` and `doubleClickZoom` handlers so that when you `dblclick` on the map, the location labels can be toggled or the map zoomed, respectively, while the image stays selected.
 
 - Both handlers listen for **map** `click` and use a `setTimeout` with a delay of 250ms that will fire a `singleclick` if the map was not clicked more than once during that time, otherwise a `dblclick`.
 - The logic we want the handler to run is in that same handler class and runs on `dblclick`.
