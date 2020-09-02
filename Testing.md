@@ -12,7 +12,7 @@ We use Grunt and Karma to run our tests, and Mocha, Sinon, and Chai to implement
 To run tests in the `test/` folder: 
 
 ```Bash
-$ npm test
+npm test
 ```
 
 This command is just a wrapper around the `grunt test` task, which runs ESLint and Karma tasks.
