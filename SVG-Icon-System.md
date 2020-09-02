@@ -28,7 +28,7 @@ We use the [`grunt-svgmin`](https://github.com/sindresorhus/grunt-svgmin) and [`
 4. Once you add your icon to the `svg` folder, run the following to have Grunt minify it (outputs a minified version to the `assets/icons/svg-min` folder) and re-compile the sprite sheet to include it (outputted as `assets/icons/symbol/sprite.symbol.svg`):
 
 ```Bash
-$ grunt icons
+grunt icons
 ```
 
    *  Grunt will also recompile an **example HTML file** `assets/icons/symbol/sprite.symbol.html`.
