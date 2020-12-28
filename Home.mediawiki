@@ -1,0 +1,11 @@
+Welcome to the Leaflet.DistortableImage wiki!
+
+This wiki is still growing, feel free to participate!
+
+Existing pages so far:
+* [[Adding a Custom Action to the Toolbar]]
+* [[Additional Components]]
+* [[singleclick event]]
+* [[SVG Icon System]]
+* [[Testing]]
+* [[Toolbar Actions and Keybindings]]
